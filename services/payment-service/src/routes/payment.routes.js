@@ -1,0 +1,13 @@
+const express = require('express');
+const { validate, requireInternalServiceToken } = require('@ecommerce/shared');
+const { createPaymentSchema, mockPaymentSchema, webhookSchema, refundSchema } = require('../validations/payment.validation');
+const controller = require('../controllers/payment.controller');
+const router = express.Router();
+router.post('/payments/webhook', validate(webhookSchema), controller.webhook);
+router.use(requireInternalServiceToken());
+router.post('/payments/create', validate(createPaymentSchema), controller.createPayment);
+router.post('/payments/mock/success', validate(mockPaymentSchema), controller.mockSuccess);
+router.post('/payments/mock/fail', validate(mockPaymentSchema), controller.mockFail);
+router.post('/payments/:id/refund', validate(refundSchema), controller.refund);
+router.get('/admin/payments', controller.adminPayments);
+module.exports = router;

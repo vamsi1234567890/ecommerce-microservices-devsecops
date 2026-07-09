@@ -1,0 +1,68 @@
+{
+  "name": "ecommerce-microservices-devsecops",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Production-grade e-commerce microservices backend with DevSecOps foundations.",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "services/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev:web",
+    "dev:web": "npm --workspace @ecommerce/web run dev",
+    "dev:gateway": "npm --workspace @ecommerce/api-gateway run dev",
+    "dev:services": "npm run dev --workspaces --if-present",
+    "docker:up": "docker compose -f infra/docker-compose.yml up --build",
+    "docker:down": "docker compose -f infra/docker-compose.yml down",
+    "docker:test": "docker compose -f infra/docker-compose.test.yml up --build --abort-on-container-exit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "test": "jest --runInBand",
+    "test:unit": "jest --runInBand --testPathPattern='unit|packages'",
+    "test:integration": "jest --runInBand --testPathPattern='integration'",
+    "test:contract": "jest --runInBand tests/contract packages/contracts",
+    "test:e2e": "jest --runInBand tests/e2e",
+    "test:security": "jest --runInBand tests/security",
+    "test:coverage": "jest --coverage --runInBand",
+    "seed": "node scripts/seed-all.js",
+    "smoke:test": "node scripts/smoke-test.js",
+    "security:audit": "npm audit --audit-level=high",
+    "build:images": "node scripts/detect-changed-services.js --docker-build",
+    "build:web": "npm --workspace @ecommerce/web run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.31.0",
+    "eslint": "^9.31.0",
+    "globals": "^15.15.0",
+    "jest": "^29.7.0",
+    "prettier": "^3.6.2",
+    "supertest": "^7.1.1"
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "bcryptjs": "^2.4.3",
+    "bullmq": "^5.34.2",
+    "compression": "^1.7.5",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^7.2.0",
+    "ioredis": "^5.4.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "pino": "^9.6.0",
+    "pino-http": "^10.4.0",
+    "swagger-ui-express": "^5.0.1",
+    "uuid": "^10.0.0",
+    "yamljs": "^0.3.0",
+    "zod": "^3.24.1"
+  }
+}

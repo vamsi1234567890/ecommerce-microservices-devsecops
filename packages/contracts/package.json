@@ -1,0 +1,20 @@
+{
+  "name": "@ecommerce/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Versioned DTO, event, and OpenAPI contracts for the ecommerce platform.",
+  "type": "commonjs",
+  "main": "src/index.js",
+  "scripts": {
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test": "jest --runInBand",
+    "test:unit": "jest --runInBand",
+    "test:integration": "jest --runInBand --testPathPattern=integration",
+    "test:security": "jest --runInBand --testPathPattern=security",
+    "test:coverage": "jest --coverage --runInBand"
+  },
+  "dependencies": {
+    "zod": "^3.24.1"
+  }
+}

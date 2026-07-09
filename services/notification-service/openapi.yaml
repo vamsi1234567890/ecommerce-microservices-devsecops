@@ -1,0 +1,10 @@
+openapi: 3.0.3
+info:
+  title: Notification Service
+  version: 0.1.0
+paths:
+  /admin/notifications:
+    get:
+      responses:
+        '200':
+          description: notification jobs

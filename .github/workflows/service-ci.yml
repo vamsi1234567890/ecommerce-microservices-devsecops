@@ -1,0 +1,26 @@
+name: service-ci
+on:
+  pull_request:
+jobs:
+  changed-services:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.detect.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: detect
+        run: echo "matrix={\"service\":[\"api-gateway\",\"auth-service\",\"product-service\",\"cart-service\",\"inventory-service\",\"order-service\",\"payment-service\",\"notification-service\"]}" >> "$GITHUB_OUTPUT"
+  test-service:
+    runs-on: ubuntu-latest
+    needs: changed-services
+    strategy:
+      matrix: ${{ fromJson(needs.changed-services.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm --workspace @ecommerce/${{ matrix.service }} run lint --if-present
+      - run: npm --workspace @ecommerce/${{ matrix.service }} test --if-present

@@ -1,0 +1,15 @@
+openapi: 3.0.3
+info:
+  title: Product Service
+  version: 0.1.0
+paths:
+  /products:
+    get:
+      responses:
+        '200':
+          description: product list
+  /admin/products:
+    post:
+      responses:
+        '201':
+          description: product created

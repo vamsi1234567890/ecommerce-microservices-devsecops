@@ -1,0 +1,15 @@
+openapi: 3.0.3
+info:
+  title: Cart Service
+  version: 0.1.0
+paths:
+  /cart:
+    get:
+      responses:
+        '200':
+          description: cart
+  /cart/items:
+    post:
+      responses:
+        '201':
+          description: item added

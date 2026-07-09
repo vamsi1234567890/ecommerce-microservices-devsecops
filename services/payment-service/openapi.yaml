@@ -1,0 +1,15 @@
+openapi: 3.0.3
+info:
+  title: Payment Service
+  version: 0.1.0
+paths:
+  /payments/create:
+    post:
+      responses:
+        '201':
+          description: payment created
+  /payments/webhook:
+    post:
+      responses:
+        '200':
+          description: webhook processed

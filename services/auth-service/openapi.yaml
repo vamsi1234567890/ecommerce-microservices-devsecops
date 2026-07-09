@@ -1,0 +1,20 @@
+openapi: 3.0.3
+info:
+  title: Auth Service
+  version: 0.1.0
+paths:
+  /auth/register:
+    post:
+      responses:
+        '201':
+          description: registered
+  /auth/login:
+    post:
+      responses:
+        '200':
+          description: logged in
+  /auth/verify-token:
+    post:
+      responses:
+        '200':
+          description: active token

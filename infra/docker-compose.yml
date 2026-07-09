@@ -1,0 +1,76 @@
+services:
+  mongodb:
+    image: mongo:7
+    ports:
+      - '${MONGODB_HOST_PORT:-27018}:27017'
+    healthcheck:
+      test: ['CMD', 'mongosh', '--eval', 'db.adminCommand("ping")']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  redis:
+    image: redis:7-alpine
+    ports:
+      - '${REDIS_HOST_PORT:-6380}:6379'
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  api-gateway:
+    build:
+      context: ..
+      dockerfile: apps/api-gateway/Dockerfile
+    env_file: ../apps/api-gateway/.env.example
+    ports: ['8080:8080']
+    depends_on: [auth-service, product-service, cart-service, inventory-service, order-service, payment-service, notification-service]
+  web:
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+    env_file: ../apps/web/.env.example
+    ports:
+      - '${WEB_HOST_PORT:-5173}:5173'
+    depends_on: [api-gateway]
+  auth-service:
+    build:
+      context: ..
+      dockerfile: services/auth-service/Dockerfile
+    env_file: ../services/auth-service/.env.example
+    depends_on: [mongodb, redis]
+  product-service:
+    build:
+      context: ..
+      dockerfile: services/product-service/Dockerfile
+    env_file: ../services/product-service/.env.example
+    depends_on: [mongodb, redis]
+  cart-service:
+    build:
+      context: ..
+      dockerfile: services/cart-service/Dockerfile
+    env_file: ../services/cart-service/.env.example
+    depends_on: [mongodb, redis, product-service]
+  inventory-service:
+    build:
+      context: ..
+      dockerfile: services/inventory-service/Dockerfile
+    env_file: ../services/inventory-service/.env.example
+    depends_on: [mongodb, redis]
+  order-service:
+    build:
+      context: ..
+      dockerfile: services/order-service/Dockerfile
+    env_file: ../services/order-service/.env.example
+    depends_on: [mongodb, redis, cart-service, product-service, inventory-service, payment-service]
+  payment-service:
+    build:
+      context: ..
+      dockerfile: services/payment-service/Dockerfile
+    env_file: ../services/payment-service/.env.example
+    depends_on: [mongodb, redis]
+  notification-service:
+    build:
+      context: ..
+      dockerfile: services/notification-service/Dockerfile
+    env_file: ../services/notification-service/.env.example
+    depends_on: [mongodb, redis]

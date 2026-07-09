@@ -1,0 +1,26 @@
+{
+  "name": "@ecommerce/auth-service",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node src/server.js",
+    "start": "node src/server.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test": "jest --runInBand",
+    "test:unit": "jest --runInBand tests/unit",
+    "test:integration": "jest --runInBand tests/integration",
+    "test:security": "jest --runInBand tests/security",
+    "test:coverage": "jest --coverage --runInBand"
+  },
+  "dependencies": {
+    "@ecommerce/contracts": "0.1.0",
+    "@ecommerce/shared": "0.1.0",
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5"
+  }
+}

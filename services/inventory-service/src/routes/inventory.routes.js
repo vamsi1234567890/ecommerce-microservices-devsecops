@@ -1,0 +1,13 @@
+const express = require('express');
+const { validate, requireInternalServiceToken } = require('@ecommerce/shared');
+const { reserveSchema, reservationSchema, stockSchema } = require('../validations/inventory.validation');
+const controller = require('../controllers/inventory.controller');
+const router = express.Router();
+router.get('/inventory/:productId', controller.getStock);
+router.use(requireInternalServiceToken());
+router.post('/inventory/reserve', validate(reserveSchema), controller.reserve);
+router.post('/inventory/release', validate(reservationSchema), controller.release);
+router.post('/inventory/deduct', validate(reservationSchema), controller.deduct);
+router.patch('/admin/inventory/:productId', validate(stockSchema), controller.upsertStock);
+router.get('/admin/inventory', controller.adminList);
+module.exports = router;

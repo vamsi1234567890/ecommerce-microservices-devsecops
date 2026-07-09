@@ -1,0 +1,12 @@
+const express = require('express');
+const { validate, requireInternalServiceToken } = require('@ecommerce/shared');
+const { addItemSchema, updateItemSchema } = require('../validations/cart.validation');
+const controller = require('../controllers/cart.controller');
+const router = express.Router();
+router.use(requireInternalServiceToken());
+router.get('/cart', controller.getCart);
+router.post('/cart/items', validate(addItemSchema), controller.addItem);
+router.patch('/cart/items/:productId', validate(updateItemSchema), controller.updateItem);
+router.delete('/cart/items/:productId', controller.removeItem);
+router.delete('/cart', controller.clearCart);
+module.exports = router;

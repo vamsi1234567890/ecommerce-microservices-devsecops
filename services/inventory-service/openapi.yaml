@@ -1,0 +1,15 @@
+openapi: 3.0.3
+info:
+  title: Inventory Service
+  version: 0.1.0
+paths:
+  /inventory/{productId}:
+    get:
+      responses:
+        '200':
+          description: stock
+  /inventory/reserve:
+    post:
+      responses:
+        '201':
+          description: reserved

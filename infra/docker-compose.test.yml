@@ -1,0 +1,18 @@
+services:
+  mongodb:
+    image: mongo:7
+    ports: ['27018:27017']
+  redis:
+    image: redis:7-alpine
+    ports: ['6380:6379']
+  test-runner:
+    image: node:20-slim
+    working_dir: /workspace
+    volumes:
+      - ..:/workspace
+    environment:
+      NODE_ENV: test
+      MONGODB_URI: mongodb://mongodb:27017/test_db
+      REDIS_URL: redis://redis:6379
+    command: sh -c "npm install && npm test"
+    depends_on: [mongodb, redis]

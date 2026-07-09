@@ -1,0 +1,13 @@
+const express = require('express');
+const { validate, requireInternalServiceToken } = require('@ecommerce/shared');
+const { createOrderSchema, orderStatusSchema } = require('../validations/order.validation');
+const controller = require('../controllers/order.controller');
+const router = express.Router();
+router.use(requireInternalServiceToken());
+router.post('/orders', validate(createOrderSchema), controller.createOrder);
+router.get('/orders', controller.listOrders);
+router.get('/orders/:id', controller.getOrder);
+router.post('/orders/:id/cancel', controller.cancelOrder);
+router.get('/admin/orders', controller.adminOrders);
+router.patch('/admin/orders/:id/status', validate(orderStatusSchema), controller.adminStatus);
+module.exports = router;

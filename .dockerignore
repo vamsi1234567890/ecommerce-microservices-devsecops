@@ -1,0 +1,12 @@
+node_modules
+coverage
+.git
+.env
+.env.*
+!.env.example
+Dockerfile
+README.md
+docs
+reports
+sbom
+npm-debug.log*

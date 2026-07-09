@@ -1,0 +1,19 @@
+name: rollback
+on:
+  workflow_dispatch:
+    inputs:
+      service_name:
+        required: true
+        type: string
+      image_tag:
+        required: true
+        type: string
+      environment:
+        required: true
+        type: choice
+        options: [staging, production]
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Rollback ${{ inputs.service_name }} to ${{ inputs.image_tag }} in ${{ inputs.environment }}"
