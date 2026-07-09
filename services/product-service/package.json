@@ -18,7 +18,7 @@
   "dependencies": {
     "@ecommerce/contracts": "0.1.0",
     "@ecommerce/shared": "0.1.0",
-    "express": "^4.21.2",
+    "express": "^5.2.1",
     "ioredis": "^5.4.2",
     "mongoose": "^8.9.5"
   }
