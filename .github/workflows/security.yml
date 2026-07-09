@@ -23,4 +23,4 @@ jobs:
       - uses: returntocorp/semgrep-action@v1
         with:
           config: p/owasp-top-ten
-      - uses: gitleaks/gitleaks-action@v2
+      - uses: gitleaks/gitleaks-action@v3
