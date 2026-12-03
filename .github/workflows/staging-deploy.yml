@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: staging
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: echo "Build, scan, push, deploy changed images to staging."
       - run: node scripts/smoke-test.js
       - run: test -z "$STAGING_URL" || echo "Run DAST against $STAGING_URL"

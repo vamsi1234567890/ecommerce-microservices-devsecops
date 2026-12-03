@@ -10,7 +10,7 @@ jobs:
       matrix:
         service: [api-gateway, auth-service, product-service, cart-service, inventory-service, order-service, payment-service, notification-service]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build image
         run: |
           if [ "${{ matrix.service }}" = "api-gateway" ]; then dockerfile="apps/api-gateway/Dockerfile"; else dockerfile="services/${{ matrix.service }}/Dockerfile"; fi

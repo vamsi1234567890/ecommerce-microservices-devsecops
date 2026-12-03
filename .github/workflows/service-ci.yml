@@ -7,7 +7,7 @@ jobs:
     outputs:
       matrix: ${{ steps.detect.outputs.matrix }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: detect
         run: echo "matrix={\"service\":[\"api-gateway\",\"auth-service\",\"product-service\",\"cart-service\",\"inventory-service\",\"order-service\",\"payment-service\",\"notification-service\"]}" >> "$GITHUB_OUTPUT"
   test-service:
@@ -16,7 +16,7 @@ jobs:
     strategy:
       matrix: ${{ fromJson(needs.changed-services.outputs.matrix) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 20
